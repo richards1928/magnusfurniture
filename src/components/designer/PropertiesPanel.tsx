@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
 import { useSnapshot } from 'valtio';
-import { 
-  designerStore, 
-  updateComponentMaterial, 
-  updateComponentDimensions, 
-  updateComponentRotation, 
-  duplicateSelectedComponent, 
-  deleteSelectedComponent 
+import {
+  designerStore,
+  updateComponentMaterial,
+  updateComponentDimensions,
+  updateComponentRotation,
+  duplicateSelectedComponent,
+  deleteSelectedComponent
 } from '../../store/designerStore';
 import { pricingStore } from '../../store/pricingStore';
 import { materials } from '../../data/materials';
@@ -19,7 +19,7 @@ export function PropertiesPanel() {
   useSnapshot(pricingStore);
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
 
-  const selectedComp = state.selectedComponentIds.length > 0 
+  const selectedComp = state.selectedComponentIds.length > 0
     ? state.components.find(c => c.instanceId === state.selectedComponentIds[0])
     : null;
 
@@ -27,7 +27,7 @@ export function PropertiesPanel() {
   const [widthInput, setWidthInput] = useState<string>('');
   const [depthInput, setDepthInput] = useState<string>('');
   const [heightInput, setHeightInput] = useState<string>('');
-  
+
   const [widthError, setWidthError] = useState<string | null>(null);
   const [depthError, setDepthError] = useState<string | null>(null);
   const [heightError, setHeightError] = useState<string | null>(null);
