@@ -43,27 +43,41 @@ const SettingsPage = lazy(() => import('./admin/pages/SettingsPage').then(m => (
 // ── Auth provider is lightweight — keep eager for session hydration ──
 import { AuthProvider } from './admin/context/AuthContext';
 
-// ── Loading fallback — minimal spinner matching the site theme ──
+// ── Loading fallback — minimal architectural obsidian loader ──
 function PageLoader() {
   return (
     <div
       style={{
-        minHeight: '60vh',
+        minHeight: '65vh',
         display: 'flex',
+        flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
+        gap: 16,
+        background: '#090807',
       }}
     >
       <div
         style={{
-          width: 36,
-          height: 36,
-          border: '3px solid #e8e0d4',
-          borderTopColor: '#8B6914',
+          width: 34,
+          height: 34,
+          border: '2px solid rgba(201, 168, 76, 0.18)',
+          borderTopColor: '#C9A84C',
           borderRadius: '50%',
           animation: 'spin 0.8s linear infinite',
         }}
       />
+      <span
+        style={{
+          fontFamily: 'var(--font-mono)',
+          fontSize: '10px',
+          letterSpacing: '0.24em',
+          textTransform: 'uppercase',
+          color: 'rgba(232, 213, 163, 0.65)',
+        }}
+      >
+        MAGNUS STUDIO
+      </span>
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
     </div>
   );

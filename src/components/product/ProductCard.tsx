@@ -1,39 +1,32 @@
-
 import { Link } from 'react-router-dom';
-import { Eye, FileText } from 'lucide-react';
+import { Eye, ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
 import type { Product } from '../../products/services/catalogService';
 import { MagnusMonogram } from '../ui/MagnusLogo';
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({
+  product,
+  onQuickView,
+}: {
+  product: Product;
+  onQuickView?: (product: Product) => void;
+}) {
   const [loaded, setLoaded] = useState(false);
 
-  // Determine a category icon based on the category name
-  const getCategoryIcon = (category: string): string => {
-    const icons: Record<string, string> = {
-      'MD Tables': '🖥️',
-      'Manager Tables': '🖥️',
-      'Workstations': '💻',
-      'Conference Tables': '🤝',
-      'Reception Tables': '🏢',
-      'Storages and Pedestals': '🗄️',
-      'Discussion Tables': '🤝',
-      'Executive Chairs': '💺',
-      'Visitor Chairs': '🪑',
-      'Cafeteria Furniture': '☕',
-      'High Counter Tables': '🖥️',
-    };
-    return icons[category] || '📦';
-  };
-
-  // Determine image source based on fallback rules
-  const imgSrc = product.hero || product.thumbnail || "";
+  const imgSrc = product.hero || product.thumbnail || '';
 
   return (
-    <Link to={`/products/${product.slug}`} state={{ image: imgSrc }} className="premium-product-card">
-      {/* Image Area */}
+    <Link
+      to={`/products/${product.slug}`}
+      state={{ image: imgSrc }}
+      className="premium-product-card"
+      data-cursor="VIEW"
+    >
+      {/* Image Stage */}
       <div className="premium-product-card__image-wrap">
-        <div className={`premium-product-card__image-bg${imgSrc && !loaded ? ' is-loading' : ''}`}>
+        <div
+          className={`premium-product-card__image-bg${imgSrc && !loaded ? ' is-loading' : ''}`}
+        >
           {imgSrc ? (
             <img
               src={imgSrc}
@@ -45,79 +38,72 @@ export function ProductCard({ product }: { product: Product }) {
                 }
               }}
               onLoad={() => setLoaded(true)}
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'contain',
-                padding: '10px',
-                background: '#ffffff',
-                opacity: loaded ? 1 : 1,
-                transition: 'opacity 0.4s ease-in-out',
-              }}
             />
           ) : (
-            <span className="premium-product-card__image-icon">
-              {getCategoryIcon(product.category)}
-            </span>
+            <div className="premium-product-card__image-icon">
+              <MagnusMonogram size={42} color="gold" />
+            </div>
           )}
         </div>
 
         {/* Category Badge */}
-        <span className="premium-product-card__badge">
-          {product.category}
-        </span>
+        <span className="premium-product-card__badge">{product.category}</span>
 
-        {/* Product Badge (e.g. New, Bestseller) */}
+        {/* Product Badge */}
         {product.badge && (
           <span className="premium-product-card__product-badge">
             {product.badge}
           </span>
         )}
 
-        {/* Subtle Magnus brand mark – bottom right of image area */}
-        <div
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            bottom: 8,
-            left: 10,
-            opacity: 0.18,
-            pointerEvents: 'none',
-            zIndex: 2,
-          }}
-        >
-          <MagnusMonogram size={24} color="gold" />
-        </div>
-
-        {/* Quick View Overlay */}
+        {/* Quick Inspect Action */}
         <div className="premium-product-card__overlay">
-          <span className="premium-product-card__quick-view">
-            <Eye size={13} />
-            Quick View
-          </span>
+          {onQuickView ? (
+            <button
+              type="button"
+              className="premium-product-card__quick-view"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onQuickView(product);
+              }}
+            >
+              <Eye size={13} />
+              Quick Inspect
+            </button>
+          ) : (
+            <span className="premium-product-card__quick-view">
+              <Eye size={13} />
+              Inspect Piece
+            </span>
+          )}
         </div>
       </div>
 
       {/* Card Body */}
       <div className="premium-product-card__body">
-        <div className="premium-product-card__category">
-          {product.category}
+        <div className="premium-product-card__meta-row">
+          <span className="premium-product-card__category">
+            {product.category}
+          </span>
+          <span className="premium-product-card__sku">{product.id}</span>
         </div>
-        <h3 className="premium-product-card__name">
-          {product.name}
-        </h3>
-        <div className="premium-product-card__sku">
-          SKU: {product.id}
-        </div>
+
+        <h3 className="premium-product-card__name">{product.name}</h3>
+
         <p className="premium-product-card__desc">
-          {product.shortDescription}
+          {product.shortDescription ||
+            product.description ||
+            'Engineered commercial office furniture crafted for executive spaces.'}
         </p>
 
         {/* Footer */}
-        <div className="premium-product-card__footer" style={{ justifyContent: 'flex-end' }}>
-          <span className="premium-product-card__quote-btn" style={{ width: '100%', justifyContent: 'center', padding: '10px 16px' }}>
-            <FileText size={13} />
-            Details
+        <div className="premium-product-card__footer">
+          <span className="premium-product-card__spec-note">
+            {product.dimensions ? product.dimensions.split(',')[0] : 'Custom Sizing'}
+          </span>
+          <span className="premium-product-card__quote-btn">
+            Details <ArrowUpRight size={13} />
           </span>
         </div>
       </div>

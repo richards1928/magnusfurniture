@@ -1,42 +1,38 @@
 import { Hero } from '../components/sections/Hero';
+import { LivingWorkspace } from '../components/sections/LivingWorkspace';
 import { FeaturedProducts } from '../components/sections/FeaturedProducts';
-import { WhyChooseUs } from '../components/sections/WhyChooseUs';
+import { BeforeAfterTransform } from '../components/sections/BeforeAfterTransform';
+import { BrandStory } from '../components/sections/BrandStory';
 import { Craftsmanship } from '../components/sections/Craftsmanship';
-import { WorkspaceInspiration } from '../components/sections/WorkspaceInspiration';
-// import { CompletedProjects } from '../components/sections/CompletedProjects';
 import { DesignYourOwn } from '../components/sections/DesignYourOwn';
 import { TestimonialsCarousel } from '../components/sections/TestimonialsCarousel';
-// import { Newsletter } from '../components/sections/Newsletter';
 
 export function HomePage() {
   return (
     <>
-      {/* 1. Cinematic Hero */}
+      {/* 1. Immersive Interactive 3D Architectural Hero */}
       <Hero />
 
-      {/* 2. Featured Collections */}
+      {/* 2. The Living Workspace — Interactive Environment & Hotspots */}
+      <LivingWorkspace />
+
+      {/* 3. Redesigned Product Discovery Showcase */}
       <FeaturedProducts />
 
-      {/* 3. Why Magnus */}
-      <WhyChooseUs />
+      {/* 4. Interactive Before & After Workspace Transformation */}
+      <BeforeAfterTransform />
 
-      {/* 4. Craftsmanship Process */}
+      {/* 5. Premium Editorial Brand Story */}
+      <BrandStory />
+
+      {/* 6. Engineering & Execution Protocol */}
       <Craftsmanship />
 
-      {/* 5. Workspace Inspiration */}
-      <WorkspaceInspiration />
-
-      {/* 6. Completed Projects - temporarily disabled */}
-      {/* <CompletedProjects /> */}
-
-      {/* 7. Workspace Designer CTA */}
+      {/* 7. 3D Workspace Configurator Showcase */}
       <DesignYourOwn />
 
-      {/* 8. Testimonials */}
+      {/* 8. Verified Client Endorsements */}
       <TestimonialsCarousel />
-
-      {/* 9. Newsletter - commented out */}
-      {/* <Newsletter /> */}
     </>
   );
 }

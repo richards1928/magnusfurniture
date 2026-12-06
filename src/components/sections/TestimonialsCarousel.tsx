@@ -1,14 +1,15 @@
-import { motion } from 'framer-motion';
-import { testimonials } from '../../data/content';
-import { Star, Quote, BadgeCheck } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { Star, Quote, BadgeCheck } from 'lucide-react';
+import { testimonials } from '../../data/content';
 import { supabase, isSupabaseConfigured } from '../../lib/supabase';
+import { Reveal } from '../ui/Reveal';
 
 const trustBadges = [
-  { icon: '⭐', label: 'Google 4.9 / 5' },
-  { icon: '✓', label: '17+ Verified Reviews' },
-  { icon: '🏆', label: 'Hyderabad Business Leader' },
-  { icon: '🛡️', label: 'Premium Quality Certified' },
+  '4.9 / 5 Google Verified',
+  '17+ Corporate Reviews',
+  'Hyderabad Flagship Studio',
+  'ISO Quality Certified',
 ];
 
 export function TestimonialsCarousel() {
@@ -17,195 +18,257 @@ export function TestimonialsCarousel() {
 
   useEffect(() => {
     if (isSupabaseConfigured() && supabase) {
-      supabase.from('testimonials').select('*').eq('status', 'published').order('created_at', { ascending: false }).then(({ data }) => {
-        if (data && data.length > 0) {
-          const dbItems = data.map((t: any) => ({
-            id: t.id,
-            name: t.name,
-            role: t.role || '',
-            company: t.company || '',
-            location: t.location || '',
-            quote: t.quote,
-            rating: t.rating || 5,
-            avatar: t.avatar || '',
-            featured: t.featured || false,
-          }));
-          setItems([...dbItems, ...testimonials]);
-        }
-      });
+      supabase
+        .from('testimonials')
+        .select('*')
+        .eq('status', 'published')
+        .order('created_at', { ascending: false })
+        .then(({ data }) => {
+          if (data && data.length > 0) {
+            const dbItems = data.map((t: any) => ({
+              id: t.id,
+              name: t.name,
+              role: t.role || '',
+              company: t.company || '',
+              location: t.location || '',
+              quote: t.quote,
+              rating: t.rating || 5,
+              avatar: t.avatar || '',
+              featured: t.featured || false,
+            }));
+            setItems([...dbItems, ...testimonials]);
+          }
+        });
     }
   }, []);
 
   return (
-    <section style={{
-      background: 'var(--color-walnut-dark, #32140D)',
-      padding: '120px 0 140px',
-      position: 'relative',
-      overflow: 'hidden',
-    }}>
-      {/* Ambient glows */}
-      <div style={{
-        position: 'absolute', top: '5%', right: '-5%',
-        width: 500, height: 500, borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(212,175,55,0.05) 0%, transparent 70%)',
-        pointerEvents: 'none',
-      }} />
-      <div style={{
-        position: 'absolute', bottom: '10%', left: '-5%',
-        width: 400, height: 400, borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(212,175,55,0.04) 0%, transparent 70%)',
-        pointerEvents: 'none',
-      }} />
-
-      <div style={{ maxWidth: 1320, margin: '0 auto', padding: '0 clamp(20px, 5vw, 80px)', position: 'relative', zIndex: 1 }}>
-
-        {/* ── Header ──────────────────────────────────────────────────── */}
-        <motion.div
-          initial={{ opacity: 0, y: 36 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          style={{ textAlign: 'center', marginBottom: 72 }}
-        >
-          <div style={{
-            display: 'inline-flex', alignItems: 'center', gap: 8,
-            fontSize: '11px', fontWeight: 700, letterSpacing: '0.22em',
-            textTransform: 'uppercase', color: 'rgba(212,175,55,0.85)',
-            marginBottom: 20,
-          }}>
-            <span style={{ width: 24, height: 1, background: 'rgba(212,175,55,0.4)', display: 'inline-block' }} />
-            Testimonials
-            <span style={{ width: 24, height: 1, background: 'rgba(212,175,55,0.4)', display: 'inline-block' }} />
-          </div>
-
-          <h2 style={{
-            fontFamily: 'var(--font-heading, "Outfit", sans-serif)',
-            fontSize: 'clamp(2rem, 4vw, 3.2rem)',
-            fontWeight: 300, color: '#FFFFFF',
-            lineHeight: 1.1, letterSpacing: '-0.02em',
-            marginBottom: 28,
-          }}>
-            Trusted by <span style={{ fontWeight: 700 }}>Modern Businesses</span>
-          </h2>
-
-          {/* Rating badge */}
-          <div style={{
-            display: 'inline-flex', alignItems: 'center', gap: 14,
-            padding: '12px 28px',
-            background: 'rgba(212,175,55,0.08)',
-            border: '1px solid rgba(212,175,55,0.25)',
-            borderRadius: 100,
-          }}>
-            <div style={{ display: 'flex', gap: 3 }}>
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} size={15} fill="#D4AF37" color="#D4AF37" />
-              ))}
+    <section
+      style={{
+        background: '#0D0C0A',
+        padding: 'clamp(84px, 9vw, 136px) 0',
+        position: 'relative',
+        overflow: 'hidden',
+        borderTop: '1px solid rgba(244,239,230,0.06)',
+      }}
+    >
+      <div className="container" style={{ position: 'relative', zIndex: 1 }}>
+        {/* Header */}
+        <Reveal>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'flex-end',
+              flexWrap: 'wrap',
+              gap: 24,
+              marginBottom: 56,
+            }}
+          >
+            <div>
+              <div className="arch-eyebrow" style={{ marginBottom: 16 }}>
+                Client Endorsements
+              </div>
+              <h2
+                style={{
+                  fontFamily: 'var(--font-heading)',
+                  fontSize: 'clamp(2rem, 3.8vw, 3.3rem)',
+                  fontWeight: 300,
+                  color: '#F4EFE6',
+                  lineHeight: 1.08,
+                  letterSpacing: '-0.025em',
+                }}
+              >
+                Trusted by{' '}
+                <span className="font-editorial" style={{ color: '#E8D5A3' }}>
+                  Modern Leaders
+                </span>
+              </h2>
             </div>
-            <span style={{
-              fontSize: '1rem', fontWeight: 800,
-              color: '#D4AF37', fontFamily: 'var(--font-heading, "Outfit", sans-serif)',
-            }}>4.9 / 5</span>
-            <span style={{ width: 1, height: 16, background: 'rgba(212,175,55,0.3)', display: 'inline-block' }} />
-            <span style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.45)', fontWeight: 500 }}>
-              17+ Google Reviews
-            </span>
-          </div>
-        </motion.div>
 
-        {/* ── Cards ───────────────────────────────────────────────────── */}
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 14,
+                padding: '12px 20px',
+                background: 'rgba(201,168,76,0.08)',
+                border: '1px solid rgba(201,168,76,0.28)',
+                borderRadius: 'var(--radius-sm)',
+              }}
+            >
+              <div style={{ display: 'flex', gap: 3 }}>
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={14} fill="#C9A84C" color="#C9A84C" />
+                ))}
+              </div>
+              <span
+                style={{
+                  fontFamily: 'var(--font-heading)',
+                  fontSize: '0.98rem',
+                  fontWeight: 700,
+                  color: '#E8D5A3',
+                }}
+              >
+                4.9 / 5
+              </span>
+              <span
+                style={{
+                  width: 1,
+                  height: 14,
+                  background: 'rgba(201,168,76,0.3)',
+                }}
+              />
+              <span
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '10px',
+                  letterSpacing: '0.14em',
+                  textTransform: 'uppercase',
+                  color: 'rgba(244,239,230,0.58)',
+                }}
+              >
+                17+ Google Reviews
+              </span>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Cards */}
         <div
           className="testimonials-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 340px), 1fr))',
-            gap: 24,
-            marginBottom: 72,
+            gap: 20,
+            marginBottom: 52,
           }}
         >
           {items.slice(0, 3).map((t, i) => {
             const isH = hovered === t.id;
-            const initials = t.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+            const initials = t.name
+              .split(' ')
+              .map((w) => w[0])
+              .join('')
+              .slice(0, 2)
+              .toUpperCase();
             return (
               <motion.div
                 key={t.id}
                 className="testimonial-card"
-                initial={{ opacity: 0, y: 32 }}
+                initial={{ opacity: 0, y: 26 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.55, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
+                transition={{
+                  duration: 0.55,
+                  delay: i * 0.08,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
                 onMouseEnter={() => setHovered(t.id)}
                 onMouseLeave={() => setHovered(null)}
                 style={{
-                  padding: '36px 32px',
-                  background: 'var(--color-walnut-light, #5A2919)',
-                  borderRadius: 20,
-                  border: isH ? '1px solid rgba(212,175,55,0.45)' : '1px solid rgba(212,175,55,0.15)',
-                  boxShadow: isH ? '0 20px 56px rgba(0,0,0,0.55)' : '0 4px 20px rgba(0,0,0,0.25)',
-                  transform: isH ? 'translateY(-6px)' : 'translateY(0)',
-                  transition: 'all 0.35s cubic-bezier(0.22,1,0.36,1)',
-                  display: 'flex', flexDirection: 'column',
+                  padding: '34px 30px',
+                  background: isH ? '#161411' : '#11100E',
+                  borderRadius: 'var(--radius-md)',
+                  border: isH
+                    ? '1px solid rgba(201,168,76,0.45)'
+                    : '1px solid rgba(244,239,230,0.08)',
+                  transform: isH ? 'translateY(-4px)' : 'translateY(0)',
+                  transition: 'all 0.32s cubic-bezier(0.16,1,0.3,1)',
+                  display: 'flex',
+                  flexDirection: 'column',
                 }}
               >
-                {/* Quote icon */}
-                <Quote
-                  size={32}
+                <div
                   style={{
-                    color: '#D4AF37',
-                    opacity: isH ? 0.35 : 0.18,
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    marginBottom: 22,
+                  }}
+                >
+                  <div style={{ display: 'flex', gap: 3 }}>
+                    {Array.from({ length: t.rating }).map((_, si) => (
+                      <Star key={si} size={13} fill="#C9A84C" color="#C9A84C" />
+                    ))}
+                  </div>
+                  <Quote
+                    size={26}
+                    style={{
+                      color: '#C9A84C',
+                      opacity: isH ? 0.5 : 0.2,
+                      transition: 'opacity 0.25s ease',
+                    }}
+                  />
+                </div>
+
+                <p
+                  style={{
+                    fontSize: '0.96rem',
+                    color: '#EAE3D5',
+                    lineHeight: 1.85,
+                    flex: 1,
+                    marginBottom: 28,
+                    fontWeight: 300,
+                  }}
+                >
+                  “{t.quote}”
+                </p>
+
+                <div
+                  style={{
+                    height: 1,
+                    background: 'rgba(244,239,230,0.08)',
                     marginBottom: 20,
-                    transition: 'opacity 0.3s ease',
                   }}
                 />
 
-                {/* Stars */}
-                <div style={{ display: 'flex', gap: 3, marginBottom: 20 }}>
-                  {Array.from({ length: t.rating }).map((_, si) => (
-                    <Star key={si} size={14} fill="#D4AF37" color="#D4AF37" />
-                  ))}
-                </div>
-
-                {/* Quote text */}
-                <p style={{
-                  fontSize: '0.97rem',
-                  color: 'var(--color-text-cream, #F5F1E8)',
-                  lineHeight: 1.85,
-                  fontStyle: 'italic',
-                  flex: 1,
-                  marginBottom: 28,
-                }}>
-                  "{t.quote}"
-                </p>
-
-                {/* Divider */}
-                <div style={{
-                  height: 1,
-                  background: isH ? 'rgba(212,175,55,0.25)' : 'rgba(212,175,55,0.12)',
-                  marginBottom: 22,
-                  transition: 'background 0.3s ease',
-                }} />
-
-                {/* Author row */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                  <div style={{
-                    width: 46, height: 46, borderRadius: '50%',
-                    background: 'linear-gradient(135deg, #D4AF37 0%, #8B6914 100%)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontWeight: 800, color: 'var(--color-walnut-dark, #32140D)', fontSize: '0.95rem',
-                    fontFamily: 'var(--font-heading, "Outfit", sans-serif)',
-                    flexShrink: 0,
-                  }}>
-                    {initials || 'G'}
+                  <div
+                    style={{
+                      width: 42,
+                      height: 42,
+                      borderRadius: 'var(--radius-sm)',
+                      background:
+                        'linear-gradient(135deg, rgba(201,168,76,0.22) 0%, rgba(201,168,76,0.06) 100%)',
+                      border: '1px solid rgba(201,168,76,0.38)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontWeight: 700,
+                      color: '#E8D5A3',
+                      fontSize: '0.85rem',
+                      fontFamily: 'var(--font-heading)',
+                      flexShrink: 0,
+                    }}
+                  >
+                    {initials || 'M'}
                   </div>
                   <div>
-                    <div style={{ fontWeight: 700, color: '#FFFFFF', fontSize: '0.9rem', marginBottom: 3 }}>
+                    <div
+                      style={{
+                        fontWeight: 600,
+                        color: '#F4EFE6',
+                        fontSize: '0.92rem',
+                        marginBottom: 2,
+                      }}
+                    >
                       {t.name}
                     </div>
-                    <div style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.35)' }}>
+                    <div
+                      style={{
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '10px',
+                        letterSpacing: '0.1em',
+                        textTransform: 'uppercase',
+                        color: 'rgba(244,239,230,0.42)',
+                      }}
+                    >
                       {t.role} · {t.location}
                     </div>
                   </div>
                   <div style={{ marginLeft: 'auto' }}>
-                    <BadgeCheck size={18} color="rgba(212,175,55,0.6)" />
+                    <BadgeCheck size={17} color="#C9A84C" />
                   </div>
                 </div>
               </motion.div>
@@ -213,33 +276,36 @@ export function TestimonialsCarousel() {
           })}
         </div>
 
-        {/* ── Trust Badges Row ────────────────────────────────────────── */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          style={{
-            display: 'flex', justifyContent: 'center',
-            gap: 16, flexWrap: 'wrap',
-          }}
-        >
-          {trustBadges.map((badge, i) => (
-            <div key={i} style={{
-              display: 'inline-flex', alignItems: 'center', gap: 8,
-              padding: '10px 22px',
-              background: 'rgba(255,255,255,0.03)',
-              border: '1px solid rgba(255,255,255,0.08)',
-              borderRadius: 100,
-              backdropFilter: 'blur(8px)',
-              fontSize: '0.8rem', color: 'rgba(255,255,255,0.5)',
-              fontWeight: 600, letterSpacing: '0.04em',
-            }}>
-              <span>{badge.icon}</span>
-              {badge.label}
-            </div>
-          ))}
-        </motion.div>
+        {/* Architectural Credibility Bar */}
+        <Reveal delay={0.18}>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'center',
+              gap: 12,
+              flexWrap: 'wrap',
+            }}
+          >
+            {trustBadges.map((label) => (
+              <div
+                key={label}
+                style={{
+                  padding: '10px 18px',
+                  background: 'rgba(244,239,230,0.03)',
+                  border: '1px solid rgba(244,239,230,0.08)',
+                  borderRadius: 'var(--radius-sm)',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '10px',
+                  letterSpacing: '0.16em',
+                  textTransform: 'uppercase',
+                  color: 'rgba(244,239,230,0.56)',
+                }}
+              >
+                {label}
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

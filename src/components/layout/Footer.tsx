@@ -4,41 +4,38 @@ import { Phone, Mail, MapPin, ArrowUpRight, ArrowUp, MessageCircle } from 'lucid
 import { MagnusWordmark } from '../ui/MagnusLogo';
 import { InstagramIcon, YoutubeIcon, LinkedinIcon, FacebookIcon } from '../ui/SocialIcons';
 
-/* ─── Static data ─────────────────────────────────────────────── */
-
 const quickLinks = [
-  { label: 'Home',              path: '/' },
-  { label: 'About Us',         path: '/about' },
-  { label: 'Products',         path: '/products' },
-  { label: 'Services',         path: '/services' },
-  { label: 'Gallery',          path: '/gallery' },
+  { label: 'Home', path: '/' },
+  { label: 'About Us', path: '/about' },
+  { label: 'Products', path: '/products' },
+  { label: 'Categories', path: '/categories' },
+  { label: 'Services', path: '/services' },
+  { label: 'Gallery', path: '/gallery' },
   { label: 'Custom Furniture', path: '/custom-furniture' },
-  { label: 'Contact',          path: '/contact' },
+  { label: '3D Workspace Studio', path: '/designer' },
+  { label: 'Contact', path: '/contact' },
 ];
 
 const socialLinks = [
   { label: 'Instagram', href: 'https://www.instagram.com/magnusofficefurniture?igsh=dnFiNG92NWt0d3Vs', icon: InstagramIcon },
-  { label: 'YouTube',   href: 'https://youtube.com/@magnusofficefurniture?si=zBJOfreHx3hGS2Lv', icon: YoutubeIcon },
-  { label: 'LinkedIn',  href: 'https://www.linkedin.com/company/magnus-office-furniture/', icon: LinkedinIcon },
-  { label: 'Facebook',  href: 'https://www.facebook.com/magnusofficefurniture/', icon: FacebookIcon },
-  { label: 'WhatsApp',  href: 'https://wa.me/919090626207', icon: MessageCircle },
+  { label: 'YouTube', href: 'https://youtube.com/@magnusofficefurniture?si=zBJOfreHx3hGS2Lv', icon: YoutubeIcon },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/magnus-office-furniture/', icon: LinkedinIcon },
+  { label: 'Facebook', href: 'https://www.facebook.com/magnusofficefurniture/', icon: FacebookIcon },
+  { label: 'WhatsApp', href: 'https://wa.me/919090626207', icon: MessageCircle },
 ];
 
-const MAPS_URL =
-  'https://maps.app.goo.gl/sarkq9UVLQWZoDXJ9';
-
-/* ─── Tiny helper: uppercase gold column heading ──────────────── */
+const MAPS_URL = 'https://maps.app.goo.gl/sarkq9UVLQWZoDXJ9';
 
 function ColHeading({ children }: { children: React.ReactNode }) {
   return (
     <p
       style={{
-        fontFamily: 'var(--font-heading)',
-        fontSize: '0.72rem',
-        fontWeight: 700,
-        letterSpacing: '0.2em',
+        fontFamily: 'var(--font-mono)',
+        fontSize: '0.7rem',
+        fontWeight: 500,
+        letterSpacing: '0.22em',
         textTransform: 'uppercase',
-        color: '#D4AF37',
+        color: '#C9A84C',
         marginBottom: 22,
         lineHeight: 1,
       }}
@@ -48,17 +45,16 @@ function ColHeading({ children }: { children: React.ReactNode }) {
   );
 }
 
-/* ─── Sub-label used inside col-3 blocks ─────────────────────── */
-
 function BlockLabel({ children }: { children: React.ReactNode }) {
   return (
     <p
       style={{
-        fontSize: '0.7rem',
-        fontWeight: 700,
-        letterSpacing: '0.16em',
+        fontFamily: 'var(--font-mono)',
+        fontSize: '0.66rem',
+        fontWeight: 500,
+        letterSpacing: '0.18em',
         textTransform: 'uppercase',
-        color: '#D4AF37',
+        color: '#C9A84C',
         marginBottom: 6,
         lineHeight: 1,
       }}
@@ -68,9 +64,7 @@ function BlockLabel({ children }: { children: React.ReactNode }) {
   );
 }
 
-/* ─── A single quick-link row ─────────────────────────────────── */
-
-function NavLink({ to, children }: { to: string; children: React.ReactNode }) {
+function FooterNavLink({ to, children }: { to: string; children: React.ReactNode }) {
   const [hov, setHov] = useState(false);
   return (
     <li>
@@ -79,10 +73,12 @@ function NavLink({ to, children }: { to: string; children: React.ReactNode }) {
         onMouseEnter={() => setHov(true)}
         onMouseLeave={() => setHov(false)}
         style={{
-          display: 'block',
-          fontSize: '0.975rem',
-          lineHeight: 1,
-          color: hov ? '#D4AF37' : '#C8BDB3',
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 6,
+          fontSize: '0.92rem',
+          lineHeight: 1.2,
+          color: hov ? '#E8D5A3' : 'rgba(244,239,230,0.62)',
           transform: hov ? 'translateX(4px)' : 'translateX(0)',
           transition: 'color 0.2s ease, transform 0.2s ease',
           textDecoration: 'none',
@@ -93,8 +89,6 @@ function NavLink({ to, children }: { to: string; children: React.ReactNode }) {
     </li>
   );
 }
-
-/* ─── Clickable contact line (phone / email / address) ────────── */
 
 function ContactLine({
   href,
@@ -110,9 +104,9 @@ function ContactLine({
     display: 'flex',
     alignItems: 'flex-start',
     gap: 14,
-    fontSize: '0.95rem',
+    fontSize: '0.92rem',
     lineHeight: 1.7,
-    color: hov && href ? '#D4AF37' : '#C8BDB3',
+    color: hov && href ? '#E8D5A3' : 'rgba(244,239,230,0.66)',
     textDecoration: 'none',
     transition: 'color 0.2s ease',
     cursor: href ? 'pointer' : 'default',
@@ -124,10 +118,10 @@ function ContactLine({
     justifyContent: 'center',
     width: 32,
     height: 32,
-    borderRadius: '50%',
-    background: 'rgba(212,175,55,0.09)',
-    border: '1px solid rgba(212,175,55,0.2)',
-    color: '#D4AF37',
+    borderRadius: 'var(--radius-sm)',
+    background: 'rgba(201,168,76,0.08)',
+    border: '1px solid rgba(201,168,76,0.22)',
+    color: '#C9A84C',
     flexShrink: 0,
     marginTop: 2,
   };
@@ -156,8 +150,6 @@ function ContactLine({
   return <div style={baseStyle}>{inner}</div>;
 }
 
-/* ─── Main Export ─────────────────────────────────────────────── */
-
 export function Footer() {
   const [showTop, setShowTop] = useState(false);
 
@@ -169,17 +161,13 @@ export function Footer() {
 
   return (
     <>
-      {/* ── Responsive overrides ──────────────────────────── */}
       <style>{`
-        /* Hover on social icons */
         .mf-social:hover {
-          background: #D4AF37 !important;
-          color: #111 !important;
-          border-color: #D4AF37 !important;
+          background: #C9A84C !important;
+          color: #090807 !important;
+          border-color: #C9A84C !important;
           transform: translateY(-2px) !important;
         }
-
-        /* Tablet: 2 cols, brand spans full */
         @media (max-width: 1060px) {
           .mf-grid {
             grid-template-columns: 1fr 1fr !important;
@@ -188,85 +176,64 @@ export function Footer() {
             grid-column: 1 / -1 !important;
             padding-right: 0 !important;
             border-right: none !important;
-            padding-bottom: 52px !important;
-            border-bottom: 1px solid rgba(255,255,255,0.07) !important;
+            padding-bottom: 44px !important;
+            border-bottom: 1px solid rgba(244,239,230,0.08) !important;
           }
           .mf-col-links,
           .mf-col-contact {
-            padding-top: 48px !important;
+            padding-top: 40px !important;
           }
         }
-
-        /* Mobile: single column */
         @media (max-width: 640px) {
           .mf-grid {
             grid-template-columns: 1fr !important;
-            padding-top: 60px !important;
-            padding-bottom: 60px !important;
+            padding-top: 56px !important;
+            padding-bottom: 56px !important;
           }
           .mf-col-brand {
             grid-column: auto !important;
-            padding-bottom: 48px !important;
+            padding-bottom: 40px !important;
           }
-          .mf-col-links {
-            border-right: none !important;
-            padding-right: 0 !important;
-          }
+          .mf-col-links,
           .mf-col-contact {
             border-right: none !important;
             padding-right: 0 !important;
+            padding-top: 36px !important;
           }
           .mf-bottom-bar {
             flex-direction: column !important;
             align-items: flex-start !important;
             gap: 12px !important;
           }
-          .mf-col-links,
-          .mf-col-contact {
-            padding-top: 40px !important;
-          }
-          /* Social icons — larger touch targets on mobile */
           .mf-social {
             width: 44px !important;
             height: 44px !important;
           }
         }
-
-        /* Extra small screens */
-        @media (max-width: 380px) {
-          .mf-grid {
-            padding-left: 20px !important;
-            padding-right: 20px !important;
-          }
-        }
       `}</style>
 
-      {/* ════════════════════════════════════════════════════════ */}
-      {/*  FOOTER                                                  */}
-      {/* ════════════════════════════════════════════════════════ */}
       <footer
         style={{
-          background: '#32140C',
-          color: '#C8BDB3',
-          borderTop: '1px solid rgba(212,175,55,0.22)',
+          background: '#060505',
+          color: 'rgba(244,239,230,0.65)',
+          borderTop: '1px solid rgba(201,168,76,0.2)',
           position: 'relative',
           overflow: 'hidden',
         }}
       >
-        {/* Subtle ambient glow at top */}
+        {/* Subtle top brass ambient light */}
         <div
           aria-hidden="true"
           style={{
             position: 'absolute',
             inset: 0,
             background:
-              'radial-gradient(ellipse 80% 260px at 50% 0%,' +
-              'rgba(212,175,55,0.06) 0%,transparent 70%)',
+              'radial-gradient(ellipse 75% 240px at 50% 0%, rgba(201,168,76,0.06) 0%, transparent 70%)',
             pointerEvents: 'none',
           }}
         />
 
-        {/* ─── Three-column main content ──────────────────── */}
+        {/* Three-column main content */}
         <div
           className="container mf-grid"
           style={{
@@ -274,42 +241,39 @@ export function Footer() {
             display: 'grid',
             gridTemplateColumns: '1.15fr 0.8fr 1fr',
             columnGap: 'clamp(32px, 5vw, 80px)',
-            paddingTop: 88,
-            paddingBottom: 80,
+            paddingTop: 84,
+            paddingBottom: 72,
             alignItems: 'start',
             position: 'relative',
             zIndex: 1,
           }}
         >
-          {/* ══ COLUMN 1 — BRAND + CONTACT ══════════════════ */}
+          {/* COLUMN 1 — BRAND + CONTACT */}
           <div
             className="mf-col-brand"
             style={{
               paddingRight: 'clamp(20px, 4vw, 60px)',
-              borderRight: '1px solid rgba(212,175,55,0.12)',
+              borderRight: '1px solid rgba(244,239,230,0.08)',
             }}
           >
-            {/* Wordmark */}
-            <Link to="/" style={{ display: 'inline-block', marginBottom: 28 }}>
-              <MagnusWordmark height={52} color="white" />
+            <Link to="/" style={{ display: 'inline-block', marginBottom: 24 }}>
+              <MagnusWordmark height={48} color="white" />
             </Link>
 
-            {/* Tagline */}
             <p
               style={{
-                fontSize: '0.975rem',
+                fontSize: '0.95rem',
                 lineHeight: 1.8,
-                color: '#C8BDB3',
-                maxWidth: 340,
-                marginBottom: 40,
+                color: 'rgba(244,239,230,0.58)',
+                maxWidth: 360,
+                marginBottom: 34,
               }}
             >
-              Premium office furniture solutions that combine comfort, productivity,
-              aesthetics, and durability for modern workspaces.
+              Architectural office furniture engineered for executive presence,
+              ergonomic endurance, and enduring corporate distinction.
             </p>
 
-            {/* Contact details */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 20, marginBottom: 44 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 18, marginBottom: 36 }}>
               <ContactLine href="tel:9090626207" icon={<Phone size={14} />}>
                 9090626207
               </ContactLine>
@@ -329,7 +293,6 @@ export function Footer() {
               </ContactLine>
             </div>
 
-            {/* Social Channels */}
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
               {socialLinks.map(({ label, href, icon: Icon }) => (
                 <a
@@ -346,67 +309,64 @@ export function Footer() {
                     justifyContent: 'center',
                     width: 40,
                     height: 40,
-                    borderRadius: '50%',
-                    background: 'rgba(212,175,55,0.08)',
-                    border: '1px solid rgba(212,175,55,0.22)',
-                    color: '#D4AF37',
+                    borderRadius: 'var(--radius-sm)',
+                    background: 'rgba(201,168,76,0.06)',
+                    border: '1px solid rgba(201,168,76,0.22)',
+                    color: '#C9A84C',
                     textDecoration: 'none',
                     transition: 'all 0.25s ease',
                     flexShrink: 0,
                   }}
                 >
-                  <Icon size={17} />
+                  <Icon size={16} />
                 </a>
               ))}
             </div>
           </div>
 
-          {/* ══ COLUMN 2 — QUICK LINKS ══════════════════════ */}
+          {/* COLUMN 2 — QUICK LINKS */}
           <div
             className="mf-col-links"
             style={{
               paddingRight: 'clamp(16px, 3vw, 48px)',
-              borderRight: '1px solid rgba(212,175,55,0.12)',
+              borderRight: '1px solid rgba(244,239,230,0.08)',
             }}
           >
-            <ColHeading>Quick Links</ColHeading>
+            <ColHeading>Navigation</ColHeading>
 
-            <ul style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-              {quickLinks.map(l => (
-                <NavLink key={l.path} to={l.path}>
+            <ul style={{ display: 'flex', flexDirection: 'column', gap: 15 }}>
+              {quickLinks.map((l) => (
+                <FooterNavLink key={l.path} to={l.path}>
                   {l.label}
-                </NavLink>
+                </FooterNavLink>
               ))}
             </ul>
           </div>
 
-          {/* ══ COLUMN 3 — CONTACT & LOCATIONS ══════════════ */}
+          {/* COLUMN 3 — SHOWROOM & HOURS */}
           <div className="mf-col-contact">
-            <ColHeading>Contact &amp; Locations</ColHeading>
+            <ColHeading>Showroom &amp; Studio</ColHeading>
 
-            {/* ── Main Showroom block ── */}
-            <div style={{ marginBottom: 32 }}>
-              <BlockLabel>Main Showroom</BlockLabel>
+            <div style={{ marginBottom: 28 }}>
+              <BlockLabel>Flagship Showroom</BlockLabel>
               <p
                 style={{
-                  fontSize: '0.975rem',
+                  fontSize: '0.98rem',
                   fontWeight: 600,
-                  color: 'rgba(255,255,255,0.88)',
+                  color: '#F4EFE6',
                   marginBottom: 4,
-                  lineHeight: 1.45,
                 }}
               >
                 Magnus Office Furniture
               </p>
               <p
                 style={{
-                  fontSize: '0.93rem',
-                  color: 'rgba(255,255,255,0.5)',
+                  fontSize: '0.9rem',
+                  color: 'rgba(244,239,230,0.48)',
                   marginBottom: 10,
-                  lineHeight: 1.5,
                 }}
               >
-                Gachibowli, Hyderabad
+                Kondapur / Gachibowli, Hyderabad
               </p>
               <a
                 href={MAPS_URL}
@@ -416,113 +376,114 @@ export function Footer() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: 5,
-                  fontSize: '0.88rem',
-                  fontWeight: 600,
-                  color: '#D4AF37',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.74rem',
+                  letterSpacing: '0.12em',
+                  textTransform: 'uppercase',
+                  color: '#C9A84C',
                   textDecoration: 'none',
-                  letterSpacing: '0.01em',
-                  transition: 'opacity 0.2s ease',
                 }}
-                onMouseEnter={e => { e.currentTarget.style.opacity = '0.75'; }}
-                onMouseLeave={e => { e.currentTarget.style.opacity = '1'; }}
               >
-                View Location <ArrowUpRight size={13} strokeWidth={2.5} />
+                View Directions <ArrowUpRight size={13} />
               </a>
             </div>
 
-            {/* Divider */}
             <div
               style={{
                 height: 1,
-                background: 'rgba(255,255,255,0.07)',
-                marginBottom: 28,
+                background: 'rgba(244,239,230,0.07)',
+                marginBottom: 24,
               }}
             />
 
-            {/* ── Phone block ── */}
-            <div style={{ marginBottom: 24 }}>
-              <BlockLabel>Phone</BlockLabel>
+            <div style={{ marginBottom: 22 }}>
+              <BlockLabel>Direct Line</BlockLabel>
               <a
                 href="tel:9090626207"
                 style={{
-                  fontSize: '0.975rem',
-                  color: 'rgba(255,255,255,0.72)',
+                  fontSize: '0.98rem',
+                  color: 'rgba(244,239,230,0.78)',
                   textDecoration: 'none',
-                  transition: 'color 0.2s ease',
                   display: 'block',
-                  lineHeight: 1.5,
                 }}
-                onMouseEnter={e => { e.currentTarget.style.color = '#D4AF37'; }}
-                onMouseLeave={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.72)'; }}
               >
-                9090626207
+                +91 9090 626 207
               </a>
             </div>
 
-            {/* ── Email block ── */}
-            <div style={{ marginBottom: 28 }}>
-              <BlockLabel>Email</BlockLabel>
+            <div style={{ marginBottom: 24 }}>
+              <BlockLabel>Corporate Desk</BlockLabel>
               <a
                 href="mailto:magnusofficefurniture@gmail.com"
                 style={{
-                  fontSize: '0.92rem',
-                  color: 'rgba(255,255,255,0.72)',
+                  fontSize: '0.9rem',
+                  color: 'rgba(244,239,230,0.72)',
                   textDecoration: 'none',
-                  transition: 'color 0.2s ease',
                   display: 'block',
-                  lineHeight: 1.5,
                   wordBreak: 'break-word',
                 }}
-                onMouseEnter={e => { e.currentTarget.style.color = '#D4AF37'; }}
-                onMouseLeave={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.72)'; }}
               >
                 magnusofficefurniture@gmail.com
               </a>
             </div>
 
-            {/* Divider */}
             <div
               style={{
                 height: 1,
-                background: 'rgba(255,255,255,0.07)',
-                marginBottom: 28,
+                background: 'rgba(244,239,230,0.07)',
+                marginBottom: 24,
               }}
             />
 
-            {/* ── Business Hours block ── */}
             <div>
-              <BlockLabel>Business Hours</BlockLabel>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <BlockLabel>Showroom Hours</BlockLabel>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 <div>
-                  <p style={{ fontSize: '0.93rem', color: 'rgba(255,255,255,0.82)', fontWeight: 500, lineHeight: 1.4 }}>
+                  <p style={{ fontSize: '0.9rem', color: '#F4EFE6', fontWeight: 500 }}>
                     Monday – Saturday
                   </p>
-                  <p style={{ fontSize: '0.88rem', color: 'rgba(255,255,255,0.48)', lineHeight: 1.4 }}>
+                  <p style={{ fontSize: '0.84rem', color: 'rgba(244,239,230,0.46)' }}>
                     10:00 AM – 7:30 PM
                   </p>
                 </div>
-                <div>
-                  <p style={{ fontSize: '0.93rem', color: 'rgba(255,255,255,0.82)', fontWeight: 500, lineHeight: 1.4 }}>
-                    Sunday
-                  </p>
-                  <p style={{ fontSize: '0.88rem', color: 'rgba(255,255,255,0.35)', fontStyle: 'italic', lineHeight: 1.4 }}>
-                    Closed
-                  </p>
-                </div>
-                <div>
-                  <p style={{ fontSize: '0.88rem', color: '#D4AF37', fontWeight: 500, lineHeight: 1.4 }}>
-                    Corporate Visits — By Appointment
-                  </p>
-                </div>
+                <p style={{ fontSize: '0.84rem', color: '#C9A84C', fontWeight: 500 }}>
+                  Corporate Visits — By Appointment
+                </p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* ─── Bottom copyright bar ───────────────────────── */}
+        {/* Monumental Architectural Wordmark Band */}
+        <div
+          aria-hidden="true"
+          style={{
+            textAlign: 'center',
+            overflow: 'hidden',
+            userSelect: 'none',
+            padding: '4px 0 8px',
+            borderTop: '1px solid rgba(244,239,230,0.05)',
+          }}
+        >
+          <div
+            style={{
+              fontFamily: 'var(--font-heading)',
+              fontSize: 'clamp(3.2rem, 11vw, 10rem)',
+              fontWeight: 800,
+              letterSpacing: '0.26em',
+              lineHeight: 0.9,
+              color: 'rgba(244,239,230,0.03)',
+              textTransform: 'uppercase',
+            }}
+          >
+            MAGNUS
+          </div>
+        </div>
+
+        {/* Bottom copyright bar */}
         <div
           style={{
-            borderTop: '1px solid rgba(255,255,255,0.08)',
+            borderTop: '1px solid rgba(244,239,230,0.07)',
             position: 'relative',
             zIndex: 1,
           }}
@@ -535,35 +496,30 @@ export function Footer() {
               justifyContent: 'space-between',
               alignItems: 'center',
               flexWrap: 'wrap',
-              paddingTop: 22,
+              paddingTop: 20,
               paddingBottom: 22,
               gap: 12,
             }}
           >
             <p
               style={{
-                fontSize: '0.82rem',
-                color: 'rgba(255,255,255,0.32)',
-                lineHeight: 1.5,
+                fontSize: '0.8rem',
+                color: 'rgba(244,239,230,0.38)',
               }}
             >
               © {new Date().getFullYear()} Magnus Office Furniture.{' '}
-              <span style={{ color: 'rgba(255,255,255,0.2)' }}>
-                Crafting Premium Workspaces Across India.
+              <span style={{ color: 'rgba(244,239,230,0.22)' }}>
+                Architectural Workspaces Across India.
               </span>
             </p>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
               <Link
                 to="/privacy-policy"
                 style={{
-                  fontSize: '0.82rem',
-                  color: 'rgba(255,255,255,0.3)',
-                  textDecoration: 'none',
-                  transition: 'color 0.2s ease',
+                  fontSize: '0.8rem',
+                  color: 'rgba(244,239,230,0.42)',
                 }}
-                onMouseEnter={e => { e.currentTarget.style.color = '#D4AF37'; }}
-                onMouseLeave={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.3)'; }}
               >
                 Privacy Policy
               </Link>
@@ -571,20 +527,16 @@ export function Footer() {
                 style={{
                   width: 1,
                   height: 12,
-                  background: 'rgba(255,255,255,0.15)',
+                  background: 'rgba(244,239,230,0.16)',
                   display: 'inline-block',
                 }}
               />
               <Link
                 to="/terms-and-conditions"
                 style={{
-                  fontSize: '0.82rem',
-                  color: 'rgba(255,255,255,0.3)',
-                  textDecoration: 'none',
-                  transition: 'color 0.2s ease',
+                  fontSize: '0.8rem',
+                  color: 'rgba(244,239,230,0.42)',
                 }}
-                onMouseEnter={e => { e.currentTarget.style.color = '#D4AF37'; }}
-                onMouseLeave={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.3)'; }}
               >
                 Terms &amp; Conditions
               </Link>
@@ -593,7 +545,7 @@ export function Footer() {
         </div>
       </footer>
 
-      {/* ─── Back-to-top button ─────────────────────────────── */}
+      {/* Back-to-top architectural button */}
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label="Back to top"
@@ -603,31 +555,24 @@ export function Footer() {
           right: 28,
           width: 44,
           height: 44,
-          borderRadius: '50%',
-          background: '#D4AF37',
-          color: 'var(--color-walnut-dark, #32140D)',
-          border: 'none',
+          borderRadius: 'var(--radius-sm)',
+          background: 'rgba(12, 11, 10, 0.9)',
+          color: '#E8D5A3',
+          border: '1px solid rgba(201,168,76,0.45)',
+          backdropFilter: 'blur(12px)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           cursor: 'pointer',
           zIndex: 990,
-          boxShadow: '0 4px 18px rgba(212,175,55,0.38)',
+          boxShadow: '0 8px 28px rgba(0,0,0,0.48)',
           transition: 'all 0.3s cubic-bezier(0.16,1,0.3,1)',
           opacity: showTop ? 1 : 0,
           pointerEvents: showTop ? 'auto' : 'none',
-          transform: showTop ? 'translateY(0) scale(1)' : 'translateY(10px) scale(0.85)',
-        }}
-        onMouseEnter={e => {
-          e.currentTarget.style.transform = 'translateY(-2px) scale(1.08)';
-          e.currentTarget.style.boxShadow = '0 8px 28px rgba(212,175,55,0.55)';
-        }}
-        onMouseLeave={e => {
-          e.currentTarget.style.transform = 'translateY(0) scale(1)';
-          e.currentTarget.style.boxShadow = '0 4px 18px rgba(212,175,55,0.38)';
+          transform: showTop ? 'translateY(0)' : 'translateY(12px)',
         }}
       >
-        <ArrowUp size={18} />
+        <ArrowUp size={17} />
       </button>
     </>
   );
